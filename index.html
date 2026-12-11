@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Rx0ydOQ0pcuSgg+maRnx4C+2be11r2k4Eyfl8cRIRdE='; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6RfQoiq3Qg6k2VH5OCzl42s43NKOoJkVHBg7EV8UqsE='; style-src 'unsafe-inline'">
 <title>Open in Claude</title>
 <style>body{font:15px system-ui;margin:3em auto;max-width:28em;color:#333}a{color:#b5552b}</style>
 <p id="m">Opening Claude…</p>
@@ -16,6 +16,6 @@ history.replaceState(null,"",location.pathname);
 if(/^local_[A-Za-z0-9-]{8,80}$/.test(h))u="claude://claude.ai/epitaxy/"+h;
 else if(h.indexOf("new?")===0){var p=new URLSearchParams(h.slice(4)),o=new URLSearchParams(),q=p.get("q"),f=p.get("folder");
 if(q){o.set("q",q.slice(0,8000));if(f&&f.charAt(0)==="/")o.set("folder",f);u="claude://code/new?"+o.toString()}}
-if(u){location.replace(u);m.textContent="Opening Claude… ";var a=document.createElement("a");a.href=u;a.textContent="Open again";m.appendChild(a);m.appendChild(document.createTextNode(". You can close this tab."))}
+if(u){location.replace(u);setTimeout(function(){window.close()},1200);m.textContent="Opening Claude… ";var a=document.createElement("a");a.href=u;a.textContent="Open again";m.appendChild(a);m.appendChild(document.createTextNode(". This tab closes itself; if it doesn\u2019t, close it."))}
 else m.textContent="Nothing to open.";
 </script>
